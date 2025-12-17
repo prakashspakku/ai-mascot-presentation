@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Mascot Presenter</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+  <style>
+    body { font-family: Arial; background:#111; color:#fff; text-align:center }
+    video { width: 400px; border-radius: 16px; margin: 20px }
+    textarea { width: 80%; height: 120px }
+    button { padding: 10px 20px; margin-top: 10px }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    function App() {
+      const [script, setScript] = React.useState("Welcome to my AI-powered presentation!");
+
+      const generate = async () => {
+        await fetch("http://localhost:8000/generate", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({topic: script})
+        });
+        alert("Presentation Generated!");
+      };
+
+      return (
+        <div>
+          <h1>🎤 AI Mascot Presenter</h1>
+          <video src="mascot.mp4" controls />
+          <textarea value={script} onChange={e=>setScript(e.target.value)} />
+          <br/>
+          <button onClick={generate}>Generate Presentation</button>
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
+</body>
+</html>
